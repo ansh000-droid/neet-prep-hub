@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>NEET Prep Hub</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--teal:#0f9488;--deep:#115e59;--ink:#172033;--muted:#718096;--line:#e4e9f1;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit}
+    .top{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .top-inner{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:18px;text-decoration:none;white-space:nowrap}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0f9488,#4f46e5);display:grid;place-items:center;color:white;font-size:19px}
+    nav{display:flex;gap:4px;overflow:auto;scrollbar-width:none}nav button{white-space:nowrap;border:0;background:transparent;color:#667085;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:700}nav button.active,nav button:hover{background:#e8f6f4;color:#087e75}
+    .quick{margin-left:auto;background:var(--teal);color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:750;white-space:nowrap}
+    main{max-width:1200px;margin:auto;padding:28px 22px 60px}.page{display:none}.page.active{display:block}
+    .hero{border-radius:22px;padding:32px;color:#fff;background:radial-gradient(circle at 88% 20%,#2dd4bf55,transparent 30%),linear-gradient(120deg,#115e59,#153a70);display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .hero h1{font-size:clamp(25px,4vw,39px);line-height:1.15;margin:12px 0}.hero p{max-width:680px;color:#d8f3ef;line-height:1.65;margin:0 0 20px}.tag{display:inline-flex;border-radius:99px;background:#ffffff20;padding:7px 11px;font-size:12px;font-weight:800}.hero-art{font-size:98px;opacity:.8;padding:0 22px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--teal);color:white;font-weight:750}.btn.light{background:white;color:#115e59}.btn.outline{color:#087e75;background:white;border:1px solid #b8e4de}.btn.dark{background:#172554}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,1fr);margin:18px 0}.metric,.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #13213b08}.metric{padding:18px}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:700}.metric strong{display:block;font-size:28px;margin-top:8px}.layout{grid-template-columns:1.35fr 1fr}.card{padding:20px}.card h2,.card h3{margin:0 0 14px}.card h2{font-size:19px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.resource-list,.year-grid,.chapter-grid,.test-grid{display:grid;gap:12px}.resource-list{grid-template-columns:repeat(2,1fr)}.resource{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none}.resource:hover{border-color:#69c9bd;background:#f5fbfa}.resource strong{display:block;margin-bottom:5px}.resource span{color:var(--muted);font-size:12px}
+    .year-grid{grid-template-columns:repeat(5,1fr);margin-top:16px}.year{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.year strong{font-size:21px}.year p{font-size:12px;color:var(--muted);min-height:34px}.year button{width:100%;margin-top:5px}
+    .test-grid{grid-template-columns:repeat(3,1fr);margin-top:16px}.test-card{border:1px solid var(--line);border-radius:14px;background:white;padding:18px}.test-card h3{margin:0 0 8px}.test-card p{color:var(--muted);font-size:13px;line-height:1.55}.test-card button{width:100%}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0}.toolbar input,.toolbar select,.chat-input input{padding:10px 12px;border:1px solid #d5dce7;border-radius:9px;background:white}
+    .chapter-grid{grid-template-columns:repeat(3,1fr)}.chapter{border:1px solid var(--line);border-radius:14px;padding:16px;background:white}.chapter small{color:var(--teal);font-weight:800}.chapter h3{font-size:15px}.chapter a{display:inline-block;margin-top:8px;color:#087e75;font-size:12px;font-weight:750}
+    .exam{position:fixed;inset:0;z-index:20;background:#f4f7fb;display:none;flex-direction:column}.exam.open{display:flex}.exam-head{background:#142238;color:white;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:14px}.exam-head h2{font-size:16px;margin:0 0 4px}.exam-head small{color:#b6c3d3}.timer{font:800 21px ui-monospace,monospace;color:#fcd34d}.exam-body{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;overflow:hidden}.question-panel{overflow:auto;background:white;padding:24px}.q-inner{max-width:800px;margin:auto;min-height:100%;display:flex;flex-direction:column}.q-meta{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;color:#526174;font-size:13px}.q-text{font-size:18px;font-weight:650;line-height:1.6;white-space:pre-line;margin:24px 0}.options{display:grid;gap:10px}.option{display:flex;gap:11px;align-items:flex-start;text-align:left;border:1px solid #dce2eb;background:white;border-radius:11px;padding:13px;color:#293449;line-height:1.45}.option:hover{border-color:#74c9bf}.option.selected{background:#e8f6f4;border-color:#0f9488}.option b{border:1px solid #cbd5e1;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;flex:none;font-size:12px}.exam-controls{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:auto;padding-top:22px}.palette{overflow:auto;padding:18px;background:#f5f7fb;border-left:1px solid var(--line)}.palette h3{font-size:14px;margin:0 0 12px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:11px;color:#627084;margin-bottom:16px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;background:#e1e6ee;vertical-align:-2px;margin-right:5px}.legend .done{background:#10a879}.legend .marked{background:#8b5cf6}.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.pal{border:0;border-radius:7px;padding:8px 2px;background:#e1e6ee;color:#263247;font-size:12px;font-weight:800}.pal.answered{background:#10a879;color:white}.pal.marked{background:#8b5cf6;color:white}.pal.current{outline:2px solid #0f9488;outline-offset:2px}.results{position:fixed;inset:0;z-index:22;background:#f4f7fb;overflow:auto;display:none}.results.open{display:block}.result-wrap{max-width:950px;margin:auto;padding:26px 18px}.scorebox{background:linear-gradient(120deg,#115e59,#3730a3);color:white;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center}.scorebox strong{font-size:40px}.review{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:10px}.review .correct{color:#078553;font-weight:800}.review .wrong{color:#c2413b;font-weight:800}
+    .chat{height:min(65vh,560px);display:flex;flex-direction:column}.messages{overflow:auto;flex:1;border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:14px}.message{max-width:85%;padding:10px 12px;border-radius:12px;margin:8px 0;background:white;white-space:pre-wrap;line-height:1.5;font-size:13px}.message.user{margin-left:auto;color:white;background:#0f9488}.chat-input{display:flex;gap:8px;margin-top:10px}.chat-input input{flex:1;min-width:0}
+    .notice{border:1px solid #f2d89b;background:#fffbeb;color:#805d10;border-radius:12px;padding:12px;font-size:12px;line-height:1.55}.hidden{display:none!important}.footer-note{margin-top:14px;font-size:11px;color:#718096}
+    @media(max-width:900px){.top-inner{flex-wrap:wrap;gap:9px}.brand{margin-right:auto}nav{order:3;width:100%}.quick{margin:0}.hero-art{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.year-grid{grid-template-columns:repeat(3,1fr)}.chapter-grid{grid-template-columns:repeat(2,1fr)}.test-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){main{padding:18px 13px 40px}.top-inner{padding:10px 13px}.hero{padding:23px 18px}.year-grid{grid-template-columns:repeat(2,1fr)}.chapter-grid,.test-grid,.resource-list{grid-template-columns:1fr}.exam-head{padding:10px}.exam-head h2{font-size:13px}.exam-head small{font-size:10px}.timer{font-size:16px}.exam-body{grid-template-columns:1fr}.palette{position:absolute;inset:0 0 0 auto;width:min(320px,90vw);z-index:2;box-shadow:-12px 0 30px #17203325;display:none}.palette.show{display:block}.question-panel{padding:18px 14px}.q-text{font-size:16px}.scorebox{align-items:flex-start;gap:12px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="#" data-page="dashboard"><span class="logo">✚</span><span>NEET Prep Hub</span></a>
+    <nav aria-label="Main navigation">
+      <button class="active" data-page="dashboard">Dashboard</button><button data-page="pyq">10-Year PYQs</button><button data-page="tests">Mock tests</button><button data-page="ncert">NCERT library</button><button data-page="chat">Study assistant</button><button data-page="analytics">Analytics</button>
+    </nav>
+    <button class="quick" id="quickTest">Quick practice</button>
+  </div></header>
+  <main>
+    <section class="page active" id="dashboard">
+      <div class="hero"><div><span class="tag">NEET-UG STUDY SPACE</span><h1>Build your confidence, one question at a time.</h1><p>Practice with a timed test, open official NCERT resources, and review your progress. In tests, answers stay hidden until you submit.</p><div class="actions"><button class="btn light" data-go="tests">Start a test</button><button class="btn outline" data-go="ncert">Open NCERT resources</button></div></div><div class="hero-art" aria-hidden="true">⚕</div></div>
+      <div class="grid metrics"><div class="metric"><span>Tests completed</span><strong id="metricTests">0</strong></div><div class="metric"><span>Latest score</span><strong id="metricScore">—</strong></div><div class="metric"><span>Questions attempted</span><strong id="metricAttempted">0</strong></div><div class="metric"><span>Study streak</span><strong>Start today</strong></div></div>
+      <div class="grid layout">
+        <article class="card"><div class="card-head"><h2>Pick up your preparation</h2><span>✦</span></div><div class="resource-list">
+          <a class="resource" href="#" data-go="pyq"><strong>Past-year question practice</strong><span>Browse 2016–2025 years and open official paper sources.</span></a>
+          <a class="resource" href="#" data-go="tests"><strong>Timed mock tests</strong><span>Practice with +4/−1 scoring and review answers after submission.</span></a>
+          <a class="resource" href="#" data-go="ncert"><strong>NCERT direct access</strong><span>Official textbook portal and chapter study links.</span></a>
+          <a class="resource" href="#" data-go="chat"><strong>Ask a study question</strong><span>Offline demo assistant; connect a secure AI service for generative answers.</span></a>
+        </div></article>
+        <article class="card"><h2>Exam rules</h2><p class="muted">Correct answer: <b>+4</b> · Incorrect answer: <b>−1</b> · Unanswered: <b>0</b></p><p class="muted">The test screen shows your selected option and question status only. Correct answers and explanations appear after you submit or the timer ends.</p><div class="notice">Question bank notice: this starter contains sample practice questions, not a verified complete 2016–2025 PYQ archive. Use the official paper sources in the PYQ tab for authentic past papers.</div></article>
+      </div>
+    </section>
+    <section class="page" id="pyq">
+      <div class="card"><h2>NEET papers by year</h2><p class="muted">Choose a year to open the official NTA site or start a sample practice set. The practice set here is not a complete official paper.</p><div class="notice">Past-paper availability and official answer keys depend on NTA publication. This site does not claim that its sample bank contains all questions from these years.</div></div>
+      <div class="year-grid" id="yearGrid"></div>
+    </section>
+    <section class="page" id="tests">
+      <div class="card"><h2>Mock tests</h2><p class="muted">Practice sessions use the sample bank. The full-length timer is three hours; a complete 180-question official-style paper requires a verified full question bank.</p></div>
+      <div class="test-grid">
+        <article class="test-card"><h3>Quick practice</h3><p>5 sample questions · 15 minutes · +4/−1 scoring.</p><button class="btn" data-test="quick">Start quick practice</button></article>
+        <article class="test-card"><h3>Subject practice</h3><p>Sample questions across Physics, Chemistry and Biology.</p><button class="btn" data-test="subject">Start sample test</button></article>
+        <article class="test-card"><h3>3-hour test mode</h3><p>Three-hour exam timer and delayed answer review. Current demo bank only.</p><button class="btn dark" data-test="full">Start 3-hour test</button></article>
+      </div>
+    </section>
+    <section class="page" id="ncert">
+      <div class="card"><div class="card-head"><div><h2>NCERT direct access</h2><p class="muted">Open the official NCERT textbook portal in a new tab. Textbook chapter availability may change on the NCERT site.</p></div><a class="btn" target="_blank" rel="noopener noreferrer" href="https://ncert.nic.in/textbook.php">Official NCERT e-Books</a></div>
+        <div class="toolbar"><input id="chapterSearch" type="search" placeholder="Search chapters"><select id="classFilter"><option value="all">All classes</option><option value="11">Class 11</option><option value="12">Class 12</option></select><select id="subjectFilter"><option value="all">All subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option></select></div>
+      </div><div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+    <section class="page" id="chat">
+      <div class="card"><h2>Study assistant</h2><p class="muted">This standalone file includes an offline demo helper based on its sample study topics. It is not connected to a generative AI service. To add real AI, connect a backend endpoint and keep provider credentials on the server.</p><div class="chat"><div class="messages" id="messages" aria-live="polite"><div class="message">Hi! Ask about a topic in the sample questions, such as DNA, capacitance, photosynthesis, or electrochemistry.</div></div><form class="chat-input" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask a study question..." required><button class="btn">Send</button></form></div></div>
+    </section>
+    <section class="page" id="analytics"><div class="card"><h2>Your test history</h2><p class="muted">Scores are saved in this browser on this device.</p><div id="historyList"></div><p class="footer-note">Results are practice estimates, not an official NEET rank or percentile prediction.</p></div></section>
+  </main>
+  <section class="exam" id="exam" aria-label="Test in progress">
+    <header class="exam-head"><div><h2 id="examTitle">NEET practice test</h2><small>+4 correct · −1 incorrect · 0 unanswered · Answers hidden until submission</small></div><div style="display:flex;align-items:center;gap:12px"><span class="timer" id="examTimer">03:00:00</span><button class="btn" id="submitExam">Submit test</button></div></header>
+    <div class="exam-body"><div class="question-panel"><div class="q-inner"><div class="q-meta"><span id="qPosition">Question 1</span><span id="qSubject">Biology · +4 / −1</span></div><div class="q-text" id="qText"></div><div class="options" id="options"></div><div class="exam-controls"><div class="actions"><button class="btn outline" id="prevQ">Previous</button><button class="btn outline" id="clearQ">Clear response</button><button class="btn dark" id="markQ">Mark for review</button></div><div class="actions"><button class="btn" id="nextQ">Save &amp; next</button><button class="btn outline" id="paletteToggle">Question palette</button></div></div></div></div>
+      <aside class="palette" id="palette"><h3>Question palette</h3><div class="legend"><span><i class="done"></i>Answered</span><span><i></i>Unanswered</span><span><i class="marked"></i>Review</span></div><div class="palette-grid" id="paletteGrid"></div></aside>
+    </div>
+  </section>
+  <section class="results" id="results"><div class="result-wrap"><div class="scorebox"><div><span>Test submitted · answer review unlocked</span><div><strong id="scoreValue">0</strong> <span id="scoreMax">/ 0</span></div><small id="scoreSummary"></small></div><button class="btn light" id="closeResults">Back to hub</button></div><article class="card" style="margin-top:16px"><h2>Answer review</h2><div id="reviewList"></div></article></div></section>
+  <script>
+    "use strict";
+    const questions=[
+      {year:2025,subject:"Biology",topic:"Molecular basis of inheritance",text:"In eukaryotes, DNA is wrapped around which positively charged proteins to form nucleosomes?",options:["Histones","Cellulose","Phospholipids","RNA polymerase"],answer:0,why:"Histone proteins are rich in basic amino acids and form an octamer around which negatively charged DNA is wound."},
+      {year:2025,subject:"Physics",topic:"Electrostatic potential and capacitance",text:"An air-filled parallel-plate capacitor has capacitance C. If the plate separation is halved and a dielectric of constant K is inserted, the new capacitance is:",options:["KC/2","2KC","C/(2K)","K C"],answer:1,why:"C = εA/d. Halving d doubles capacitance; inserting dielectric K multiplies it by K, giving 2KC."},
+      {year:2024,subject:"Chemistry",topic:"Coordination compounds",text:"Which type of octahedral complex with two bidentate ligands can show optical isomerism?",options:["A suitable cis complex","Every trans complex","A linear complex","A square-planar complex only"],answer:0,why:"Some cis octahedral complexes with bidentate ligands are non-superimposable mirror images."},
+      {year:2024,subject:"Biology",topic:"Cell cycle and cell division",text:"Crossing over between homologous chromosomes occurs during which substage of prophase I?",options:["Leptotene","Zygotene","Pachytene","Diakinesis"],answer:2,why:"Crossing over occurs during pachytene of prophase I; chiasmata become visible later."},
+      {year:2023,subject:"Biology",topic:"Photosynthesis",text:"For synthesis of one glucose molecule through the Calvin cycle, how many ATP and NADPH molecules are consumed?",options:["18 ATP and 12 NADPH","12 ATP and 18 NADPH","6 ATP and 6 NADPH","12 ATP and 12 NADPH"],answer:0,why:"Fixation of six CO₂ molecules in the Calvin cycle uses 18 ATP and 12 NADPH."},
+      {year:2023,subject:"Physics",topic:"Current electricity",text:"A Wheatstone bridge is balanced when P/Q = R/S. If P = 10 Ω, Q = 20 Ω and R = 15 Ω, S is:",options:["30 Ω","7.5 Ω","45 Ω","25 Ω"],answer:0,why:"P/Q = R/S, so S = QR/P = (20 × 15)/10 = 30 Ω."},
+      {year:2022,subject:"Chemistry",topic:"Chemical bonding",text:"Which molecule has zero dipole moment because of its symmetric trigonal-planar geometry?",options:["NH₃","H₂O","BF₃","NF₃"],answer:2,why:"The three identical B–F bond dipoles in trigonal-planar BF₃ cancel by symmetry."},
+      {year:2022,subject:"Biology",topic:"Human reproduction",text:"The mid-cycle surge of which hormone triggers ovulation?",options:["Progesterone","Luteinizing hormone","Oxytocin","Prolactin"],answer:1,why:"A surge in luteinizing hormone (LH) induces ovulation."},
+      {year:2021,subject:"Biology",topic:"Biotechnology",text:"During DNA isolation, chilled ethanol is used to precipitate:",options:["Histones","Polysaccharides","DNA","Lipids"],answer:2,why:"DNA precipitates in chilled ethanol and can be collected from the solution."},
+      {year:2020,subject:"Physics",topic:"Dual nature of radiation",text:"If incident light frequency falls below a material's threshold frequency, what happens to photoelectric emission?",options:["It doubles with intensity","It continues at lower energy","No photoelectrons are emitted","Emission becomes continuous"],answer:2,why:"Below the threshold frequency, photons do not have enough energy to eject electrons, regardless of intensity."},
+      {year:2019,subject:"Chemistry",topic:"Electrochemistry",text:"For a cell reaction, ΔG° is related to standard cell potential by:",options:["ΔG° = nFE°","ΔG° = −nFE°","ΔG° = RT/E°","ΔG° = −E°/nF"],answer:1,why:"The relation is ΔG° = −nFE°cell, where n is electrons transferred and F is Faraday's constant."},
+      {year:2018,subject:"Biology",topic:"Breathing and exchange of gases",text:"Emphysema decreases the respiratory surface mainly because of damage to:",options:["Alveolar walls","The diaphragm","The larynx","The pleura only"],answer:0,why:"Emphysema damages alveolar walls, reducing the surface available for gas exchange."},
+      {year:2017,subject:"Physics",topic:"Gravitation",text:"For small distances relative to Earth's radius, the reduction in g at depth d equals that at height h when:",options:["d = h","d = 2h","d = h/2","d = 4h"],answer:1,why:"For small h and d, g_h ≈ g(1−2h/R) and g_d ≈ g(1−d/R); equality gives d = 2h."},
+      {year:2016,subject:"Chemistry",topic:"Thermodynamics",text:"For an ideal gas undergoing an isothermal change from pressure Pi to Pf, entropy change is:",options:["nR ln(Pf/Pi)","nR ln(Pi/Pf)","nRT ln(Pf/Pi)","R ln(Pf/Pi)"],answer:1,why:"For an isothermal ideal-gas process, ΔS = nR ln(Vf/Vi) = nR ln(Pi/Pf)."}
+    ];
+    const chapters=[
+      ["11","Biology","Cell: The Unit of Life","kebo1"],["11","Biology","Cell Cycle and Cell Division","kebo1"],["11","Biology","Photosynthesis in Higher Plants","kebo1"],["11","Biology","Breathing and Exchange of Gases","kebo1"],["12","Biology","Molecular Basis of Inheritance","lebo1"],["12","Biology","Human Reproduction","lebo1"],["11","Chemistry","Chemical Bonding and Molecular Structure","kech1"],["11","Chemistry","Thermodynamics","kech1"],["12","Chemistry","Electrochemistry","lech1"],["12","Chemistry","Coordination Compounds","lech1"],["11","Physics","Gravitation","keph1"],["12","Physics","Electrostatic Potential and Capacitance","leph1"],["12","Physics","Dual Nature of Radiation and Matter","leph1"],["12","Physics","Current Electricity","leph1"]
+    ];
+    const years=[2025,2024,2023,2022,2021,2020,2019,2018,2017,2016];
+    const state={questions:[],answers:{},marked:new Set(),index:0,seconds:0,interval:null,title:"",history:JSON.parse(localStorage.getItem("neet-hub-history")||"[]")};
+    const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+    function go(id){$$(".page").forEach(p=>p.classList.toggle("active",p.id===id));$$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo(0,0);if(id==="analytics")renderHistory()}
+    $$("[data-page]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.dataset.page)}));
+    $$("[data-go]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.dataset.go)}));
+    function shuffled(list){return [...list].sort(()=>Math.random()-.5)}
+    function startTest(kind,year){
+      let pool=year?questions.filter(q=>q.year===year):[...questions];
+      if(!pool.length)pool=[...questions];
+      state.questions=kind==="quick"?shuffled(pool).slice(0,5):[...pool];
+      if(kind==="subject")state.questions=shuffled(pool).slice(0,10);
+      state.answers={};state.marked=new Set();state.index=0;
+      state.title=year?`NEET ${year} sample practice`:kind==="full"?"3-hour NEET sample test":kind==="subject"?"Subject sample test":"Quick practice";
+      state.seconds=kind==="full"?10800:kind==="subject"?3600:900;
+      $("#examTitle").textContent=state.title;$("#exam").classList.add("open");$("#results").classList.remove("open");$("#palette").classList.remove("show");
+      renderQuestion();renderPalette();renderTimer();clearInterval(state.interval);state.interval=setInterval(()=>{state.seconds--;renderTimer();if(state.seconds<=0)submitTest(true)},1000);
+    }
+    function renderTimer(){let s=Math.max(0,state.seconds),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;$("#examTimer").textContent=[h,m,r].map(x=>String(x).padStart(2,"0")).join(":")}
+    function renderQuestion(){
+      const q=state.questions[state.index];if(!q)return;
+      $("#qPosition").textContent=`Question ${state.index+1} of ${state.questions.length}`;
+      $("#qSubject").textContent=`${q.subject} · +4 / −1`;
+      $("#qText").textContent=q.text;
+      $("#options").replaceChildren(...q.options.map((text,i)=>{const b=document.createElement("button");b.className="option"+(state.answers[state.index]===i?" selected":"");b.type="button";const badge=document.createElement("b");badge.textContent=String.fromCharCode(65+i);const span=document.createElement("span");span.textContent=text;b.append(badge,span);b.addEventListener("click",()=>{state.answers[state.index]=i;renderQuestion();renderPalette()});return b}));
+      renderPalette();
+    }
+    function renderPalette(){const g=$("#paletteGrid");g.replaceChildren(...state.questions.map((q,i)=>{const b=document.createElement("button");b.className="pal"+(i===state.index?" current":"")+(state.answers[i]!==undefined?" answered":"")+(state.marked.has(i)?" marked":"");b.textContent=String(i+1);b.title=state.answers[i]!==undefined?"Answered":state.marked.has(i)?"Marked for review":"Not answered";b.addEventListener("click",()=>{state.index=i;renderQuestion();$("#palette").classList.remove("show")});return b}))}
+    $("#prevQ").onclick=()=>{state.index=Math.max(0,state.index-1);renderQuestion()};
+    $("#nextQ").onclick=()=>{state.index=Math.min(state.questions.length-1,state.index+1);renderQuestion()};
+    $("#clearQ").onclick=()=>{delete state.answers[state.index];renderQuestion()};
+    $("#markQ").onclick=()=>{state.marked.has(state.index)?state.marked.delete(state.index):state.marked.add(state.index);state.index=Math.min(state.questions.length-1,state.index+1);renderQuestion()};
+    $("#paletteToggle").onclick=()=>$("#palette").classList.toggle("show");
+    $("#submitExam").onclick=()=>{if(confirm("Submit this test? Answers and explanations will be shown after submission."))submitTest(false)};
+    function submitTest(auto){
+      if(!$("#exam").classList.contains("open"))return;
+      clearInterval(state.interval);state.interval=null;
+      let correct=0,wrong=0,attempted=0;
+      state.questions.forEach((q,i)=>{if(state.answers[i]!==undefined){attempted++;if(state.answers[i]===q.answer)correct++;else wrong++}});
+      const score=correct*4-wrong,max=state.questions.length*4;
+      const record={title:state.title,score,max,correct,wrong,skipped:state.questions.length-attempted,date:new Date().toLocaleDateString()};
+      state.history.unshift(record);state.history=state.history.slice(0,30);localStorage.setItem("neet-hub-history",JSON.stringify(state.history));
+      $("#scoreValue").textContent=score;$("#scoreMax").textContent=`/ ${max}`;$("#scoreSummary").textContent=`${correct} correct · ${wrong} incorrect · ${state.questions.length-attempted} unanswered${auto?" · Time expired":""}`;
+      const list=$("#reviewList");list.replaceChildren(...state.questions.map((q,i)=>{const card=document.createElement("div");card.className="review";const title=document.createElement("b");title.textContent=`${i+1}. ${q.topic} · ${q.subject}`;const prompt=document.createElement("p");prompt.textContent=q.text;const user=document.createElement("p");user.className=state.answers[i]===q.answer?"correct":"wrong";user.textContent=state.answers[i]===undefined?"Your answer: Not answered":`Your answer: ${String.fromCharCode(65+state.answers[i])}. ${q.options[state.answers[i]]}`;const answer=document.createElement("p");answer.className="correct";answer.textContent=`Correct answer: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}`;const why=document.createElement("p");why.className="muted";why.textContent=q.why;card.append(title,prompt,user,answer,why);return card}));
+      $("#exam").classList.remove("open");$("#results").classList.add("open");updateMetrics();
+    }
+    $("#closeResults").onclick=()=>{$("#results").classList.remove("open");go("dashboard")};
+    $("#quickTest").onclick=()=>startTest("quick");
+    $$("[data-test]").forEach(b=>b.onclick=()=>startTest(b.dataset.test));
+    $("#yearGrid").innerHTML=years.map(y=>`<article class="year"><strong>${y}</strong><p>Official past-paper source and sample practice</p><a class="btn outline" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://nta.ac.in/">Official NTA site</a><button class="btn" data-year="${y}">Practice sample</button></article>`).join("");
+    $$("[data-year]").forEach(b=>b.onclick=()=>startTest("year",Number(b.dataset.year)));
+    function renderChapters(){
+      const term=$("#chapterSearch").value.toLowerCase(),cls=$("#classFilter").value,sub=$("#subjectFilter").value;
+      const items=chapters.filter(c=>(cls==="all"||c[0]===cls)&&(sub==="all"||c[1]===sub)&&c[2].toLowerCase().includes(term));
+      const grid=$("#chapterGrid");grid.replaceChildren(...items.map(c=>{const el=document.createElement("article");el.className="chapter";const small=document.createElement("small");small.textContent=`CLASS ${c[0]} · ${c[1].toUpperCase()}`;const h=document.createElement("h3");h.textContent=c[2];const a=document.createElement("a");a.href=`https://ncert.nic.in/textbook.php?${c[3]}=0-16`;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Find in official NCERT portal ↗";el.append(small,h,a);return el}));
+    }
+    ["chapterSearch","classFilter","subjectFilter"].forEach(id=>$("#"+id).addEventListener("input",renderChapters));
+    const topics={
+      dna:"DNA is a negatively charged polymer because of its phosphate backbone. In eukaryotes it associates with positively charged histones to form chromatin; review the NCERT chapter on Molecular Basis of Inheritance.",
+      capacitance:"For a parallel-plate capacitor, C = εA/d. A dielectric multiplies capacitance by its dielectric constant; halving plate separation doubles it.",
+      photosynthesis:"In the Calvin cycle, fixation of six CO₂ molecules to form one glucose consumes 18 ATP and 12 NADPH.",
+      electrochemistry:"The standard Gibbs energy relation is ΔG° = −nFE°cell. A positive E°cell corresponds to a negative ΔG° for the spontaneous cell reaction.",
+      "cell cycle":"Crossing over occurs in pachytene of prophase I. DNA replication takes place in S phase, while chromosome number remains unchanged at that point."
+    };
+    $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#chatInput"),text=input.value.trim();if(!text)return;addMessage(text,"user");input.value="";const lower=text.toLowerCase();const found=Object.keys(topics).find(k=>lower.includes(k));addMessage(found?topics[found]:"I’m an offline study demo, so I can only give short help on DNA, capacitance, photosynthesis, electrochemistry, and the cell cycle. For other questions, check the official NCERT text or connect a secure AI backend.","bot")});
+    function addMessage(text,kind){const el=document.createElement("div");el.className=`message ${kind==="user"?"user":""}`;el.textContent=text;$("#messages").append(el);el.scrollIntoView({block:"end"})}
+    function renderHistory(){const el=$("#historyList");if(!state.history.length){el.innerHTML='<p class="muted">No tests yet. Complete a practice test to see your history.</p>';return}el.replaceChildren(...state.history.map(h=>{const row=document.createElement("div");row.className="review";const b=document.createElement("b");b.textContent=h.title;const p=document.createElement("p");p.className="muted";p.textContent=`${h.date} · Score ${h.score}/${h.max} · ${h.correct} correct, ${h.wrong} incorrect, ${h.skipped} unanswered`;row.append(b,p);return row}))}
+    function updateMetrics(){const total=state.history.reduce((a,h)=>a+h.max,0),got=state.history.reduce((a,h)=>a+h.score,0),attempted=state.history.reduce((a,h)=>a+h.correct+h.wrong,0);$("#metricTests").textContent=state.history.length;$("#metricScore").textContent=state.history.length?`${state.history[0].score}/${state.history[0].max}`:"—";$("#metricAttempted").textContent=attempted;renderHistory()}
+    renderChapters();updateMetrics();
+    window.addEventListener("beforeunload",e=>{if($("#exam").classList.contains("open")){e.preventDefault();e.returnValue=""}});
+  </script>
+</body>
+</html>
